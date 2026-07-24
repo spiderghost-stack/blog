@@ -1,0 +1,90 @@
+📝 INSTRUCTIONS POUR LE LOGO MINDLOG
+=====================================
+
+🎯 ÉTAPE 1 : Placer votre logo
+-------------------------------
+Placez votre fichier logo PNG dans ce dossier avec le nom :
+
+    logo.png
+
+Chemin complet :
+    D:\StageALOPRO_2026\blog\mindlog\public\logo.png
+
+
+📐 ÉTAPE 2 : Dimensions recommandées
+-------------------------------------
+Pour une qualité optimale :
+
+- Largeur recommandée : 280px - 400px
+- Hauteur recommandée : 80px - 100px
+- Format : PNG avec fond transparent
+- Ratio : Environ 3.5:1 (largeur:hauteur)
+
+Exemple : 350px × 100px
+
+
+🎨 ÉTAPE 3 : Conseils de design
+--------------------------------
+✅ Utilisez un fond transparent (PNG alpha)
+✅ Le logo s'affichera à 40px de hauteur (h-8) dans le header
+✅ Il s'adaptera automatiquement au mode dark/light
+
+Pour le mode dark, deux options :
+1. Logo avec texte blanc (s'affichera bien sur fond sombre)
+2. Créer un second logo "logo-dark.png" (voir étape 4)
+
+
+🌓 ÉTAPE 4 (OPTIONNELLE) : Logo adaptatif dark/light
+-----------------------------------------------------
+Si vous voulez un logo différent en mode sombre :
+
+1. Créez deux versions :
+   - logo-light.png  (pour le mode clair)
+   - logo-dark.png   (pour le mode sombre)
+
+2. Le code s'adaptera automatiquement
+
+
+🔧 ÉTAPE 5 : Ajuster la taille (si nécessaire)
+-----------------------------------------------
+Si le logo est trop grand/petit, modifiez dans :
+    components/layout/site-header.tsx
+
+Ligne 79-80 :
+    width={140}   ← Ajustez cette valeur
+    height={40}   ← Ajustez cette valeur
+    className="h-8 w-auto"  ← ou changez h-8 en h-10, h-12, etc.
+
+
+✅ FICHIERS MODIFIÉS
+---------------------
+✓ components/layout/site-header.tsx
+  → Utilise maintenant <Image src="/logo.png" />
+
+✓ components/ui/hero-slider.tsx
+  → Bordures réduites : rounded-xl (12px)
+
+
+📦 APRÈS AVOIR AJOUTÉ LE LOGO
+------------------------------
+1. Placez votre logo.png dans public/
+2. Redémarrez le serveur de dev :
+   npm run dev
+
+3. Le logo apparaîtra automatiquement dans le header !
+
+
+🎯 EMPLACEMENT ACTUEL DU LOGO
+------------------------------
+- Header (toutes les pages)
+- Responsive : s'affiche sur mobile et desktop
+- Hauteur : 32px (h-8 = 2rem)
+
+
+❓ BESOIN D'AIDE ?
+------------------
+Si le logo ne s'affiche pas :
+1. Vérifiez que le fichier s'appelle exactement "logo.png"
+2. Vérifiez qu'il est bien dans public/ (pas dans un sous-dossier)
+3. Redémarrez le serveur npm run dev
+4. Videz le cache du navigateur (Ctrl + Shift + R)

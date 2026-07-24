@@ -54,7 +54,7 @@ export function HeroSlider() {
   }, []);
 
   return (
-    <div className="relative h-full min-h-[400px] w-full overflow-hidden rounded-[2rem] shadow-xl shadow-zinc-950/10">
+    <div className="relative h-full min-h-[400px] w-full overflow-hidden rounded-xl shadow-xl shadow-zinc-950/10">
       <AnimatePresence initial={false}>
         <motion.div
           key={currentIndex}

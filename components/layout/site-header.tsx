@@ -4,7 +4,8 @@ import { useEffect, useState, useRef } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
-import { Menu, Search, Sparkles, X, User, LogOut, LayoutDashboard, AlertTriangle } from "lucide-react";
+import { Menu, Search, X, User, LogOut, LayoutDashboard, AlertTriangle } from "lucide-react";
+import { LogoWithFallback } from "@/components/layout/logo-fallback";
 import { useAuth } from "@/src/contexts/auth-context";
 
 const links = [
@@ -75,11 +76,8 @@ export function SiteHeader() {
         <>
             <header className="sticky top-0 z-[60] border-b border-zinc-200/80 bg-white/95 dark:border-zinc-800 dark:bg-zinc-950/95 backdrop-blur-md">
                 <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-4 sm:px-6 lg:px-8">
-                    <Link href="/" className="flex items-center gap-2 text-lg font-semibold tracking-tight" onClick={() => setIsMenuOpen(false)}>
-                        <div className="rounded-xl bg-indigo-600 p-2 text-white">
-                            <Sparkles className="h-4 w-4" />
-                        </div>
-                        <span>MindLog</span>
+                    <Link href="/" className="relative transition hover:opacity-80" onClick={() => setIsMenuOpen(false)}>
+                        <LogoWithFallback />
                     </Link>
 
                     <nav className="hidden items-center gap-6 text-sm font-medium text-zinc-600 md:flex dark:text-zinc-300">
