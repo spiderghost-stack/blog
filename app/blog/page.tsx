@@ -1,28 +1,49 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, Suspense } from "react";
+import { useSearchParams } from "next/navigation";
 import { Search, SlidersHorizontal, X } from "lucide-react";
 import { PostCard } from "@/components/blog/post-card";
 import { categories } from "@/src/constants";
-import { mockPosts } from "@/src/lib/data/mock";
+import { getPosts } from "@/src/lib/firebase/firestore";
+import type { Post } from "@/src/types";
 
 const pageSize = 6;
 
-export default function BlogPage() {
+function BlogContent() {
+    const searchParams = useSearchParams();
     const [searchTerm, setSearchTerm] = useState("");
     const [activeCategory, setActiveCategory] = useState("Tous");
     const [showFilters, setShowFilters] = useState(false);
     const [page, setPage] = useState(1);
+    const [posts, setPosts] = useState<Post[]>([]);
+    const [loading, setLoading] = useState(true);
+
+    useEffect(() => {
+        getPosts().then((data) => {
+            setPosts(data as any);
+            setLoading(false);
+        });
+    }, []);
+
+    useEffect(() => {
+        const categoryParam = searchParams.get("category");
+        if (categoryParam && categories.includes(categoryParam as any)) {
+            setActiveCategory(categoryParam);
+            setShowFilters(true);
+        }
+    }, [searchParams]);
 
     const filteredPosts = useMemo(() => {
         const query = searchTerm.trim().toLowerCase();
-        return mockPosts.filter((post) => {
-            const haystack = [post.title, post.excerpt, post.category, ...post.tags].join(" ").toLowerCase();
+        return posts.filter((post) => {
+            const tagsArray = Array.isArray(post.tags) ? post.tags : (post.tags ? (post.tags as string).split(",") : []);
+            const haystack = [post.title, post.summary, post.excerpt, post.category, ...tagsArray].join(" ").toLowerCase();
             const matchesSearch = !query || haystack.includes(query);
             const matchesCategory = activeCategory === "Tous" || post.category === activeCategory;
             return matchesSearch && matchesCategory;
         });
-    }, [searchTerm, activeCategory]);
+    }, [searchTerm, activeCategory, posts]);
 
     useEffect(() => {
         setPage(1);
@@ -69,10 +90,14 @@ export default function BlogPage() {
                 ) : null}
             </section>
 
-            {paginatedPosts.length > 0 ? (
+            {loading ? (
+                <div className="flex h-40 w-full items-center justify-center">
+                    <p className="text-zinc-500">Chargement des articles...</p>
+                </div>
+            ) : paginatedPosts.length > 0 ? (
                 <section className="grid gap-8 md:grid-cols-2 xl:grid-cols-3">
                     {paginatedPosts.map((post) => (
-                        <PostCard key={post.id} post={post} />
+                        <PostCard key={post.id} post={post as any} />
                     ))}
                 </section>
             ) : (
@@ -93,5 +118,17 @@ export default function BlogPage() {
                 </div>
             </div>
         </main>
+    );
+}
+
+export default function BlogPage() {
+    return (
+        <Suspense fallback={
+            <div className="flex min-h-screen items-center justify-center">
+                <div className="h-8 w-8 animate-spin rounded-full border-4 border-indigo-600 border-t-transparent" />
+            </div>
+        }>
+            <BlogContent />
+        </Suspense>
     );
 }

@@ -15,20 +15,27 @@ export interface Post {
     id: string;
     title: string;
     slug: string;
-    content: string;
+    content?: string; // Kept for UI compatibility, maybe mapped from local or another field
     excerpt: string;
     coverImage: string;
     category: string;
-    tags: string[];
+    tags: string | string[]; // Firestore has string, UI expects string[]
     authorId: string;
     authorName: string;
-    authorAvatar: string;
+    authorAvatar?: string;
     views: number;
     likes: number;
-    readingTime: number;
-    status: PostStatus;
-    createdAt: string;
-    updatedAt: string;
+    commentsCount?: number;
+    readTime?: number;
+    readingTime?: number; // Kept for UI compatibility
+    status: PostStatus | string;
+    featured?: boolean;
+    published?: boolean;
+    local?: string;
+    summary?: string;
+    ceateAt?: any; // Firestore timestamp
+    createdAt: string | any;
+    updatedAt: string | any;
 }
 
 export interface Comment {

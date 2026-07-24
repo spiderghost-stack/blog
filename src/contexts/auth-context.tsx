@@ -54,6 +54,11 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
         const provider = new GoogleAuthProvider();
 
+        // 🔥 FORCE GOOGLE À TOUJOURS AFFICHER LE CHOIX DU COMPTE (POP-UP)
+        provider.setCustomParameters({
+            prompt: "select_account"
+        });
+
         try {
             await signInWithPopup(auth, provider);
         } catch (error) {
@@ -72,6 +77,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
         await sendPasswordResetEmail(auth, email);
     };
+    
     const logout = async () => {
         await signOut(auth);
     };
